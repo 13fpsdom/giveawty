@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "donutpay",
+  "version": "${version}",
+  "name": "Ehxy's DonutSMP Mod",
+  "description": "Colors payment messages, big-payment popups, profit/streak/tax tracking, plus a Pick-a-Game menu and Twitch-chat giveaway host. Made for DonutSMP.",
+  "authors": [
+    "You"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.donutpay.DonutPayClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "icon": "assets/donutpay/icon.png",
+  "mixins": [
+    "donutpay.mixins.json"
+  ]
+}
