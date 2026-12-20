@@ -78,7 +78,48 @@ public final class PaymentPopup {
         };
     }
 
-    static int[] anchor(int guiW, int guiH, int wpx, int hpx) {
+    
+static int[] anchor(int guiW, int guiH, int wpx, int hpx) {
+    int x;
+    DonutPayConfig c = DonutPayConfig.get();
+
+    int y = switch (c.popupPreset == null ? "custom" : c.popupPreset) {
+        case "top" -> {
+            x = (guiW - wpx) / 2;
+            yield 14;
+        }
+        case "topleft" -> {
+            x = 10;
+            yield 14;
+        }
+        case "topright" -> {
+            x = guiW - wpx - 10;
+            yield 14;
+        }
+        case "center" -> {
+            x = (guiW - wpx) / 2;
+            yield (guiH - hpx) / 2;
+        }
+        case "lower" -> {
+            x = (guiW - wpx) / 2;
+            yield (int)(guiH * 0.7) - hpx / 2;
+        }
+        case "bottom" -> {
+            x = (guiW - wpx) / 2;
+            yield guiH - hpx - 40;
+        }
+        default -> {
+            x = (int)(c.popupX * Math.max(0, guiW - wpx));
+            yield (int)(c.popupY * Math.max(0, guiH - hpx));
+        }
+    };
+
+    return new int[] {
+        Mth.clamp(x, 0, Math.max(0, guiW - wpx)),
+        Mth.clamp(y, 0, Math.max(0, guiH - hpx))
+    };
+}
+
         int x;
         String p;
         DonutPayConfig c = DonutPayConfig.get();
@@ -283,7 +324,12 @@ public final class PaymentPopup {
         int[] pos = PaymentPopup.anchor(guiW, guiH, wpx, hpx);
         return new int[]{pos[0], pos[1], wpx, hpx};
     }
-
+int left;
+DonutPayConfig c = DonutPayConfig.get();
+String amt = PaymentPopup.amountText(a.amount());
+String name = PaymentPopup.nameLine(a);
+int fs = Mth.clamp((int)c.popupFaceSize, (int)12, (int)40);
+int n = c.popupShowFace ? (compact ? 19 : fs + 9) : (left = 6);
     static void drawPreview(GuiGraphicsExtractor g, Minecraft mc) {
         int[] r = PaymentPopup.previewRect(mc, g.guiWidth(), g.guiHeight());
         float s = DonutPayConfig.get().popupScale * PaymentPopup.tierScale(SAMPLE.amount());
@@ -497,4 +543,5 @@ public final class PaymentPopup {
     record Alert(String name, long amount, boolean record) {
     }
 }
-
+int fs = Mth.clamp((int)c.popupFaceSize, 12, 40);
+int left = c.popupShowFace ? (compact ? 19 : fs + 9) : 6;
